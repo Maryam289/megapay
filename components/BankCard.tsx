@@ -24,8 +24,8 @@ const BankCard = ({ account, userName, showBalance=true}: CreditCardProps) =>{
                             ** / **
                         </h2>
                     </div>
-                    <p className='text-[14px] font-semibold tracking-[1.1px] text-white'>
-                        ●●●● ●●●● ●●●● <span className='text-[16px]'>4321
+                    <p className='text-[10px] font-semibold tracking-[1.1px] text-white'>
+                        ●●●● ●●●● ●●●● <span className='text-[10px]'>4321
                         </span>
                     </p>
                 </article>

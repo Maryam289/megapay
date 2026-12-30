@@ -44,6 +44,13 @@
   background: #7878a3;
 }
 
+@layer base {
+  * {
+    margin: 0;
+    box-sizing: border-box;
+  }
+}
+
 @layer utilities {
   .input-class {
     @apply text-[16px] placeholder:text-[16px] rounded-lg border 
@@ -291,7 +298,178 @@
   py-5 pr-5;
 }
 
-  
+
+
+ .auth-page {
+    @apply flex min-h-screen w-full items-center justify-center
+    bg-background p-6;
+  }
+
+ .auth-card {
+    @apply relative grid w-full max-w-[1100px] grid-cols-2 
+    overflow-hidden rounded-2xl shadow-xl;
+    min-height: 680px;
+    isolation: isolate;
+  }
+
+  .auth-form-panel {
+    @apply flex min-w-0 flex-col items-center justify-center px-10 py-8;
+    position: relative;
+    z-index: 1;
+    background-color: white;
+  }
+
+  .auth-overlay {
+    @apply flex items-center justify-center px-8
+    py-10 text-center text-white;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 2;
+    background: linear-gradient(
+      135deg, #04775C, #069370, #20c997
+    );
+    transition: transform 700ms ease-in-out;
+  }
+
+  /* الحالة الأولى: Sign in ظاهر واللوحة على اليمين */
+  .auth-card.is-sign-in .auth-overlay {
+    transform: translateX(0);
+  }
+
+  .auth-card.is-sign-up .auth-overlay {
+    transform: translateX(-100%);
+  }
+
+  .welcome-content {
+    @apply flex flex-col items-center gap-5;
+    max-width: 350px;
+  }
+
+  .welcome-content h2{
+    @apply text-3xl font-semibold
+  }
+
+  .welcome-content h3{
+    @apply text-lg font-medium;
+  }
+
+  .welcome-button {
+    @apply rounded-lg border border-white px-8 py-3 font-semibold text-white;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .welcome-button:hover {
+    @apply bg-white text-primary;
+  }
+
+  /* logo */
+  .auth-logo {
+    margin-bottom: 25px;
+  }
+
+  .auth-logo img {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+}
+
+.auth-heading {
+  @apply mb-5 text-center;
+}
+
+.auth-heading h1 {
+  @apply text-[28px] font-semibold text-secondary;
+}
+
+.auth-heading p {
+  @apply mt-1 text-[13px] text-text-secondary
+}
+
+/* form */
+.auth-form {
+  @apply w-full;
+  max-width: 440px;
+}
+
+.auth-submit {
+  @apply mt-2 w-full font-semibold text-white;
+  background-color: var(--color-primary);
+}
+
+.auth-submit:hover {
+  background-color: #066d51;
+}
+
+.auth-terms {
+  @apply mt-3 text-center text-[11px] text-text-secondary;
+  max-width: 440px;
+}
+
+.auth-terms a {
+  @apply font-medium text-primary
+}
+
+/* Right Form Panel */
+.auth-form-panel {
+    @apply flex flex-col items-center justify-center
+    px-10 py-8;
+  }
+
+/* Mobile Authentication Switch */
+
+.auth-mobile-switch {
+  @apply mt-5 hidden text-center text-sm text-text-secondary;
+}
+
+.auth-mobile-switch button {
+  @apply ml-1 font-semibold text-primary;
+}
+
+.auth-mobile-switch button:hover {
+  @apply underline;
+}
+
+@media (max-width: 640px) {
+  .auth-mobile-switch {
+    @apply block;
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .auth-page {
+      @apply p-3;
+    }
+    .auth-card {
+      @apply grid-cols-1;
+      min-height: auto;
+    }
+    .auth-overlay {
+      display: none;
+    }
+    .auth-form-panel {
+      @apply px-5 py-8;
+    }
+
+    /* إظهار الفورم المطلوب فقط على الموبايل */
+    .auth-card.is-sign-in .sign-up-panel {
+      display: none;
+    }
+
+    .auth-card.is-sign-up .sign-in-panel {
+      display: none;
+    }
+  }
+
+  /* احترام إعداد تقليل الحركة */
+  @media (prefers-reduced-motion: reduce) {
+    .auth-overlay {
+      transition: none;
+    }
+  }
 
 }
 

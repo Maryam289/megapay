@@ -1,5 +1,6 @@
 import {type ClassValue, clsx} from "clsx";
 import { twMerge } from "tailwind-merge";
+import z from "zod";
 
 // Merge Tailwind CSS classes safely.
 //  * Used by shadcn/ui components.
@@ -98,4 +99,21 @@ export const parseStringify = (value: any) => JSON.parse(JSON.stringify(value));
 export const removeSpecialCharacters = (value: string) => {
     return value.replace(/[^\w\s]/gi, "");
 };
+
+export const authFormSchema = (type: string) => z.object({
+  //sign up
+  firstName: type === 'sign-in' ? z.string().optional() : z.string().min(2),
+  lastName: type === 'sign-in' ? z.string().optional() : z.string().min(2),
+  address: type === 'sign-in' ? z.string().optional() : z.string().max(50),
+  city: type === 'sign-in' ? z.string().optional() : z.string().max(50),
+  state: type === 'sign-in' ? z.string().optional() : z.string().min(2).max(2),
+  postalCode: type === 'sign-in' ? z.string().optional() : z.string().min(3).max(6),
+  dateOfBirth: type === 'sign-in' ? z.string().optional() : z.string().min(2),
+  ssn: type === 'sign-in' ? z.string().optional() : z.string().min(2),
+  // both
+  email: z.string().min(1, "Email is required.")
+  .email("Please enter a valid email address."),
+  password: z.string().min(8),
+    
+})
 
